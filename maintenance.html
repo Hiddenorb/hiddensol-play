@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HiddenSol · Under construction</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 22px;
+        background:
+          radial-gradient(ellipse at bottom, #38245c 0, transparent 70%),
+          #100e28;
+        color: #fff9de;
+        font:
+          700 17px/1.6 system-ui,
+          sans-serif;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(#a392cc99 1px, transparent 1.5px) 25px 31px/95px 115px,
+          radial-gradient(#75fbd677 1px, transparent 2px) 0 0/160px 120px;
+      }
+      main {
+        width: min(590px, 100%);
+      }
+      svg {
+        width: 128px;
+        filter: drop-shadow(0 6px #100920);
+      }
+      h1 {
+        font: bold clamp(2.6rem, 9vw, 5.25rem) / 1 monospace;
+        letter-spacing: -0.08em;
+        text-shadow: 0 6px #635399;
+        margin: 24px auto;
+      }
+      span {
+        color: #ffda5c;
+        text-shadow: 0 6px #ad5733;
+      }
+      p {
+        margin: 20px auto;
+        color: #c9c1ec;
+        font-size: 1rem;
+      }
+      b {
+        display: block;
+        color: #78f3be;
+        font: bold 1rem monospace;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        margin: 35px auto 16px;
+      }
+      strong {
+        font-size: clamp(1.25rem, 4vw, 1.8rem);
+      }
+      .bar {
+        width: 64%;
+        height: 14px;
+        background: repeating-linear-gradient(
+          110deg,
+          #ffdb5b 0 12px,
+          #e58b41 12px 24px
+        );
+        margin: 29px auto;
+        animation: shift 1s linear infinite;
+      }
+      @keyframes shift {
+        to {
+          background-position: 51px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 34 25" shape-rendering="crispEdges" aria-hidden="true">
+        <path
+          fill="#50ecb8"
+          d="M1 18h3v-4h3V8h16v6h-4v3h6v-3h4v-3h3v10h-5v2H1z"
+        />
+        <path fill="#0e1130" d="M9 10h3v4H9zm8 0h3v4h-3z" />
+        <path fill="#ffda5c" d="M3 9V6h3V3h5V1h7v2h5v3h2v3z" />
+        <path fill="#fff3ac" d="M13 1h3v6h-3z" />
+      </svg>
+      <h1>Hidden<span>Sol</span></h1>
+      <b>Under construction</b><strong>Hey, we’re updating the game!</strong>
+      <div class="bar"></div>
+      <p>The arcade will reopen automatically when the update is ready.</p>
+    </main>
+    <script>
+      if (!location.search.includes("preview"))
+        setInterval(async () => {
+          try {
+            const r = await fetch("./maintenance.json?check=" + Date.now(), {
+              cache: "no-store",
+            });
+            if (r.ok && (await r.json()).active === false)
+              location.replace("./?updated=" + Date.now());
+          } catch {}
+        }, 8000);
+    </script>
+  </body>
+</html>
